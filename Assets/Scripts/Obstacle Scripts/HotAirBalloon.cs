@@ -8,6 +8,7 @@ public class HotAirBalloon : MonoBehaviour {
     [SerializeField] private float moveSpeed, hoverSpeed;
     [SerializeField] private float highestPoint, lowestPoint;
     private bool goingUp;
+    private float heightOffset; 
     private Rigidbody rb;
     private Vector3 normalNodePos;
     TrafficNode currNode, prevNode;
@@ -21,6 +22,7 @@ public class HotAirBalloon : MonoBehaviour {
 
         currNode = prevNode.GetNextNode(prevNode);
         currPos = currNode.GetPos();
+        heightOffset = currPos.y;
         transform.position = prevNode.transform.position + (Vector3.up * 19f);
     }
 
@@ -33,11 +35,13 @@ public class HotAirBalloon : MonoBehaviour {
             rb.AddForce(flatDirection * moveSpeed, ForceMode.Acceleration);
         }
         else {
+            float pos = currPos.y;
             TrafficNode tempNode = currNode;
             do currNode = tempNode.GetNextNode(prevNode);
             while (currNode.IsBossNode());
             prevNode = tempNode;
             currPos = currNode.GetPos();
+            heightOffset = (currPos.y + pos)/1.9f;
         }
 
         LookRotation();
@@ -55,8 +59,8 @@ public class HotAirBalloon : MonoBehaviour {
     }
 
     private void Hover() {
-        if (transform.position.y >= highestPoint) { goingUp = false; }
-        else if (transform.position.y <= lowestPoint) { goingUp = true; }
+        if (transform.position.y >= highestPoint + heightOffset) { goingUp = false; }
+        else if (transform.position.y <= lowestPoint + heightOffset) { goingUp = true; }
         Vector3 force = goingUp ? Vector3.up : Vector3.down;
         rb.AddForce(force * hoverSpeed, ForceMode.Acceleration);
     }
