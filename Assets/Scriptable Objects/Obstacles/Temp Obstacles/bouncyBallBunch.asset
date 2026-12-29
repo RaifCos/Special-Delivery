@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cbb04c86c099244b972da424cbeb85c, type: 3}
+  m_Name: bouncyBallBunch
+  m_EditorClassIdentifier: Assembly-CSharp::Obstacle_SO
+  internalName: bouncyBallBunch
+  externalName: bouncy ball bunch
+  description: 'a bunch of mini bouncy balls fall from the sky, try your best to dodge them!
+
+
+    if this what the mini bouncy balls are like, then I''d hate to see one of the big ones... (unless you''ve already unlocked the big bouncy ball, then in that case this foreshadowing is just an exercise in futility)'
+  headline: annual dodgeball tournament ends in a heartwarming tie as contests unite to throw balls into oncoming traffic
+  prefab: {fileID: 6115976542201170844, guid: f13a527c8452afc4d9a39abe5edb8cc5, type: 3}
+  sprite: {fileID: 21300000, guid: d4efd5a5c6f8fe2488145251f5bd36d9, type: 3}

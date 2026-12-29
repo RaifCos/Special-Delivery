@@ -74,6 +74,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43da780e7c7b2064ebed4879946514fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  height: 36.5
 --- !u!114 &-1836075902696457587
 MonoBehaviour:
   m_ObjectHideFlags: 0
