@@ -7,6 +7,7 @@ public enum PropGroup {
     Cones,
     Hydrants,
     Signs,
+    Fences
 }
 
 [CreateAssetMenu(fileName = "Prop_SO", menuName = "Scriptable Objects/Prop")]

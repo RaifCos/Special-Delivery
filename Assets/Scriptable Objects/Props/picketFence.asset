@@ -15,7 +15,7 @@ MonoBehaviour:
   internalName: picketFence
   externalName: picket fence
   description: 
-  propGroup: 0
+  propGroup: 6
   stackable: 1
   suspended: 0
   isLit: 0

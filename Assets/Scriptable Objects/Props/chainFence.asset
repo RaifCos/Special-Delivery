@@ -15,5 +15,9 @@ MonoBehaviour:
   internalName: chainFence
   externalName: chain fence
   description: 'the strict, no-nonsense cousin of the regular fence. '
+  propGroup: 6
   stackable: 0
+  suspended: 0
+  isLit: 0
+  isInvincible: 0
   sprite: {fileID: 21300000, guid: 723bf7af00ccb1e42985da2a9c93945b, type: 3}

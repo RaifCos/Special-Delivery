@@ -340,6 +340,9 @@ public class DataManager : MonoBehaviour {
             case PropGroup.Signs:
                 if (count == 300) { CompleteAchievement("destroySigns"); }
                 break;
+            case PropGroup.Fences:
+                if (count == 500) { CompleteAchievement("destroyFences"); }
+                break;
         }
     }
 
