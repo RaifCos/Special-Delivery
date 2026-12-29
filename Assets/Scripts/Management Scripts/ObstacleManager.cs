@@ -17,6 +17,7 @@ public class ObstacleManager : MonoBehaviour {
     [SerializeField] private float spawningDistanceThreshold;
     private TrafficNode[] trafficNodes, giantNodes;
     private GameObject[] sideNodes, edgeNodes, middleNodes;
+    private bool[] giantNodeOccupied;
     private bool[] sideNodeOccupied;
     private NodeGraph trafficGraph, giantGraph;
 
@@ -37,6 +38,9 @@ public class ObstacleManager : MonoBehaviour {
 
         GameObject[] gnObj = GameObject.FindGameObjectsWithTag("Giant Node");
         giantNodes = gnObj.Select(o => o.GetComponent<TrafficNode>()).ToArray();
+        giantNodeOccupied = new bool[giantNodes.Length];
+        for (int i = 0; i < giantNodes.Length; i++) { giantNodeOccupied[i] = false; }
+
         edgeNodes = gnObj.Where(go => go.GetComponent<EdgeNode>() != null).ToArray();
 
         sideNodes = GameObject.FindGameObjectsWithTag("Side Node");
@@ -122,6 +126,16 @@ public class ObstacleManager : MonoBehaviour {
         }
         
         return closestEdgeNode.GetComponent<EdgeNode>().GetPath();
+    }
+
+    public Transform GetAvailableGiantNode() {
+        Transform res = null;
+        int rand;
+        do { rand = Mathf.RoundToInt(Random.Range(0, giantNodes.Length));
+            if (!giantNodeOccupied[rand] && !giantNodes[rand].IsBossNode()) { res = giantNodes[rand].GetComponent<Transform>(); }
+        } while (res == null);
+        giantNodeOccupied[rand] = true;
+        return res;
     }
 
     // Function to find a node on the side of the road where a Magnet can spawn. 
