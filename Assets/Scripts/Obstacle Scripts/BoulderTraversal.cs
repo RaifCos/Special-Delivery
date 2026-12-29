@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -22,7 +23,8 @@ public class BoulderTraversal : MonoBehaviour {
         routeNodes = GameManager.instance.GetComponent<ObstacleManager>().GetClosestEdgePath(GameManager.gameplayManager.FindPlayer());
         transform.position = new Vector3(routeNodes[0].x, 25, routeNodes[0].z);
         transform.localScale = new Vector3(1f, 1f, 1f); 
-        height = snowball ? 9f: 5f;
+        float highestNode = MathF.Max(routeNodes[0].y, routeNodes[1].y);
+        height = snowball ? highestNode + 9f: highestNode + 6f;
         if(bowlingBall) transform.parent.GetComponent<BowlingBall>().PlacePins(routeNodes[0], routeNodes[1]);
     }
 

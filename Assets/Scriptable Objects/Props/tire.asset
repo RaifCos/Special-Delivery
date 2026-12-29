@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Prop_SO
   internalName: tire
   externalName: tire
-  description: 'you must get pretty tired of all the silly puns this game throws
-    at you, so this description went through several rounds to we wheely be sure
-    any didn''t roll on in... ah dammit.   '
-  stackable: 1
+  description: 'you must get pretty tired of all the silly puns this game throws at you, so this description went through several rounds to we wheely be sure any didn''t roll on in... ah dammit.   '
+  propGroup: 0
+  stackable: 0
+  suspended: 0
+  isLit: 0
+  isInvincible: 0
   sprite: {fileID: 21300000, guid: f5b4dc7b0905afd48b5918e78577b808, type: 3}
