@@ -6,6 +6,7 @@ public class FakeParcels : MonoBehaviour {
     [SerializeField] private GameObject fakeParcel;
     [SerializeField] private int minParcels, maxParcels;
     [SerializeField] private float spawnRate;
+    [SerializeField] private bool randomizeSize = true;
 
     private static WaitForSeconds wait;
     private int parcelCount;
@@ -29,6 +30,7 @@ public class FakeParcels : MonoBehaviour {
 
     void SpawnParcel() {
         GameObject obj = Instantiate(fakeParcel);
+        if (!randomizeSize) return;
         float x = Random.Range(1.4f, 2f);
         float y = Random.Range(1.4f, 2f);
         float z = Random.Range(1.4f, 2f);
