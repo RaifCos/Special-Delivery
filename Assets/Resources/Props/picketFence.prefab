@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 9077671741727177834}
   - component: {fileID: 7201761891867272411}
   m_Layer: 0
-  m_Name: picket
+  m_Name: picketFence
   m_TagString: Prop
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -115,7 +115,10 @@ public class DataManager : MonoBehaviour {
             data.levelScores.TryAdd(level.internalName, 0);
         }
 
-        data.stampCollection ??= new bool[levels.Count * 3];
+        // Stamp Count based on Level Count, so resize dynamically if Level Count changes. 
+        int stampCount = levels.Count * 3;
+        if (data.stampCollection == null || data.stampCollection.Length < stampCount)
+            Array.Resize(ref data.stampCollection, stampCount);
     }
 
     public Data ResetData() {
@@ -150,6 +153,7 @@ public class DataManager : MonoBehaviour {
             defaultData.levelProgress[level.internalName] = 0;
             defaultData.levelScores[level.internalName] = 0;
         } defaultData.levelProgress["city"] = 1;
+        defaultData.levelProgress["suburb"] = 1;
 
         defaultData.stampCollection = new bool[levels.Count * 3];
 
@@ -205,7 +209,8 @@ public class DataManager : MonoBehaviour {
             }
 
             int stamps = 0;
-            for (int k = 0; k < totalStamps; k++) { if (data.stampCollection[k]) stamps++; }
+            int savedStamps = Mathf.Min(totalStamps, data.stampCollection?.Length ?? 0);
+            for (int k = 0; k < savedStamps; k++) { if (data.stampCollection[k]) stamps++; }
 
             saveFileProgress[i] = new ProgressData {
                 levelProgress       = beatenLevels      > 0 ? Mathf.RoundToInt((float)beatenLevels / (levels.Count * 2) * 100) : 0,
