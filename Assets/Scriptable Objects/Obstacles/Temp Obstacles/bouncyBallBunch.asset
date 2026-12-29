@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Obstacle_SO
   internalName: bouncyBallBunch
   externalName: bouncy ball bunch
-  description: 'a bunch of mini bouncy balls fall from the sky, try your best to dodge them!
+  description: 'a bunch of mini bouncy balls fall from the sky
 
 
     if this what the mini bouncy balls are like, then I''d hate to see one of the big ones... (unless you''ve already unlocked the big bouncy ball, then in that case this foreshadowing is just an exercise in futility)'
