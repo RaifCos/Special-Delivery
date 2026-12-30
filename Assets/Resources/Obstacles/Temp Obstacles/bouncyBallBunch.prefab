@@ -47,8 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fakeParcel: {fileID: 7401264575730197131, guid: 7a7eef0060f82774eb4f84e43e3ca539, type: 3}
   minParcels: 4
-  maxParcels: 8
-  spawnRate: 1.5
+  maxParcels: 6
+  spawnRate: 2
   randomizeSize: 0
 --- !u!114 &3331231083716880387
 MonoBehaviour:

@@ -73,6 +73,8 @@ MonoBehaviour:
   - {fileID: 5963314625385675019, guid: 674538d8d534359498aa9909cc1c2368, type: 3}
   - {fileID: 6525851279216416381, guid: 9229633e2b56e09469dab097fe4363b4, type: 3}
   - {fileID: 3799899100615124849, guid: 645eb9664096ecf45bf12adb1ff606d8, type: 3}
+  - {fileID: 5458123400139066099, guid: 4f81f2a50bb6c6e40a27601830e27093, type: 3}
+  - {fileID: 7305103632745256805, guid: bfc5f008c5bd1c34bb4ed1baab6a05f4, type: 3}
   achievements:
   - {fileID: 11400000, guid: 5d358ff7aef1c774499fc6e7129979ca, type: 2}
   - {fileID: 11400000, guid: d3c1fa8ad5111e343acbf14a0c7a8e16, type: 2}
@@ -81,6 +83,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1176a5fa60c4de44c9c8262ea7f231c9, type: 2}
   - {fileID: 11400000, guid: d8b4ffe4ad5c5f840ad189f914f64c4d, type: 2}
   - {fileID: 11400000, guid: 372fe049578fa16488bc3e7d72971fd3, type: 2}
+  - {fileID: 11400000, guid: 801b97b9b92933a4591163ecdf3c99e9, type: 2}
   - {fileID: 11400000, guid: 0d4d38e7f34f97442bc4b9dc93df20ff, type: 2}
   - {fileID: 11400000, guid: 652458841f2550440bdf1e682374c483, type: 2}
   - {fileID: 11400000, guid: 54f93caf06b45494685f832478e2916d, type: 2}
@@ -90,6 +93,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 368316b43257222499487d1a703178d2, type: 2}
   - {fileID: 11400000, guid: 2811b36732587d44d918e1faa5935330, type: 2}
   - {fileID: 11400000, guid: 9b69870ef03dead459b786d2431d82b9, type: 2}
+  - {fileID: 11400000, guid: 4f7638888562a2d4d8f0ad32da761321, type: 2}
   upgrades:
   - {fileID: 11400000, guid: 97b3108d209789144b0d79073af386e4, type: 2}
   - {fileID: 11400000, guid: 750541572a8be534098e23ebc5f56929, type: 2}
