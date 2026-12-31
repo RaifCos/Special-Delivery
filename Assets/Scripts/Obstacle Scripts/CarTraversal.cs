@@ -22,14 +22,12 @@ public class CarTraversal : MonoBehaviour {
     [SerializeField] private float directChaseRange;
     [SerializeField] private float returnToNodeRange;
 
-    private bool hasTarget; 
     private bool isChasing;
     private Vector3 defaultScale;
 
     private Rigidbody rb;
     private CarMovement cM;
     private TrafficNode currNode, prevNode;
-    private NodeGraph graph;
     private LayerMask blockageMask, roadMask;
 
     void Awake() {
@@ -41,9 +39,9 @@ public class CarTraversal : MonoBehaviour {
     }
 
     void Start() {
-        graph = GameManager.obstacleManager.GetGraph(nodeSet);
         defaultScale = transform.localScale;
-        Initialize();
+        if (followPlayer) target = GameManager.gameplayManager.GetPlayer();
+        Spawn(startingNode != null ? startingNode : GameManager.obstacleManager.GetStartingNode(nodeSet));
     }
 
     void FixedUpdate() {
@@ -58,37 +56,100 @@ public class CarTraversal : MonoBehaviour {
         if (!ignoreBlockage && Physics.Raycast(rayOrigin, transform.forward, out RaycastHit hit, 10f, blockageMask)) {
             cM.AdjustTopSpeed(hit.distance);
         } else { cM.AdjustTopSpeed(); }
-        
+
         UpdateChaseState();
 
         if (isChasing) {
-            if (target == null) return;
-            cM.DriveToward(roadHit.normal, target.transform.position);
-            return;
+            if (target != null) cM.DriveToward(roadHit.normal, target.transform.position);
+        } else if (currNode != null) {
+            if (Vector3.Distance(rb.position, currNode.transform.position) > distanceThreshold) {
+                cM.DriveToward(roadHit.normal, currNode.transform.position);
+            } else { AdvanceToNextNode(); }
+        }
+    }
+
+    #region Node Functions
+    private void AdvanceToNextNode() {
+        TrafficNode next = ChooseNextNode(currNode, prevNode);
+        prevNode = currNode;
+        if (next != null) currNode = next;
+    }
+
+    private TrafficNode ChooseNextNode(TrafficNode from, TrafficNode previous) {
+        List<Pathway> paths = from.GetPathways;
+        if (paths.Count == 0) return from;
+
+        List<TrafficNode> candidates = new();
+        foreach (Pathway p in paths) {
+            TrafficNode n = p.GetNextNode();
+            if ((n != previous || paths.Count == 1) && IsNodeUsable(n)) candidates.Add(n);
         }
 
-        if (currNode == null) return;
-        if (Vector3.Distance(rb.position, currNode.transform.position) > distanceThreshold) {
-            cM.DriveToward(roadHit.normal, currNode.transform.position);
-        } else { AdvanceToNextNode(); }
+        if (candidates.Count == 0) return paths.Count == 1 ? paths[0].GetNextNode() : from.GetNextNode(previous);
+
+        if (candidates.Count > 1 && target != null) {
+            TrafficNode step = FindRouteStep(from, previous, FindNearestRoad(target.transform.position));
+            if (step != null) return step;
+        }
+
+        return candidates[Random.Range(0, candidates.Count)];
     }
 
-    private void Initialize() {
-        if (followPlayer) { target = GameManager.gameplayManager.GetPlayer(); }
-        hasTarget = target != null;
-        
-        prevNode = startingNode == null? 
-            GameManager.obstacleManager.GetStartingNode(nodeSet): 
-            startingNode;
+    #endregion
 
-        currNode = prevNode.GetNextNode();
-        if (currNode == null) { currNode = prevNode; }
-        rb.position = prevNode.GetPos() + (Vector3.up * 2f);
+    #region Route Planning Functions
+    private TrafficNode FindRouteStep(TrafficNode from, TrafficNode previous, (TrafficNode a, TrafficNode b, Vector3 point) goal) {
+        var open = new List<(TrafficNode node, TrafficNode prev, TrafficNode first, float cost)> { (from, previous, null, 0f) };
+        var visited = new HashSet<(TrafficNode, TrafficNode)>();
 
-        Vector3 dir = (currNode.GetPos() - rb.position).normalized;
-        if (dir.sqrMagnitude > 0.001f) { transform.rotation = Quaternion.LookRotation(dir); }
+        while (open.Count > 0) {
+            int cheapest = 0;
+            for (int i = 1; i < open.Count; i++) if (open[i].cost < open[cheapest].cost) cheapest = i;
+            var s = open[cheapest];
+            open.RemoveAt(cheapest);
+
+            if (s.node == null) return s.first;
+            if (!visited.Add((s.node, s.prev))) continue;
+
+            var paths = s.node.GetPathways;
+            foreach (Pathway p in paths) {
+                TrafficNode next = p.GetNextNode();
+                if (next == null || (next == s.prev && paths.Count > 1) || !IsNodeUsable(next)) continue;
+
+                TrafficNode first = s.first == null ? next : s.first;
+                if ((s.node == goal.a && next == goal.b) || (s.node == goal.b && next == goal.a))
+                    open.Add((null, null, first, s.cost + Vector3.Distance(s.node.GetPos(), goal.point)));
+                open.Add((next, s.node, first, s.cost + p.GetDistance()));
+            }
+        }
+        return null;
     }
 
+    private (TrafficNode a, TrafficNode b, Vector3 point) FindNearestRoad(Vector3 worldPos) {
+        (TrafficNode a, TrafficNode b, Vector3 point) best = default;
+        float bestDist = Mathf.Infinity;
+
+        foreach (TrafficNode a in GameManager.obstacleManager.GetNodeSet(nodeSet)) {
+            if (a == null || !IsNodeUsable(a)) continue;
+            foreach (Pathway p in a.GetPathways) {
+                TrafficNode b = p.GetNextNode();
+                if (!IsNodeUsable(b)) continue;
+
+                Vector3 ab = b.GetPos() - a.GetPos();
+                float t = Mathf.Clamp01(Vector3.Dot(worldPos - a.GetPos(), ab) / ab.sqrMagnitude);
+                Vector3 point = a.GetPos() + ab * t;
+                float d = Vector3.Distance(worldPos, point);
+                if (d < bestDist) { bestDist = d; best = (a, b, point); }
+            }
+        }
+        return best;
+    }
+
+    private bool IsNodeUsable(TrafficNode node) => usesBossNodes || !node.IsBossNode();
+
+    #endregion
+
+    #region Chase Functions
     private void UpdateChaseState() {
         if (!chaseTarget || target == null) return;
 
@@ -99,120 +160,54 @@ public class CarTraversal : MonoBehaviour {
             ReattachToNodeSystem();
         }
     }
+    public void ChangeTarget(GameObject input) => target = input;
 
-    private void AdvanceToNextNode() {
-        if (currNode == null) return;
-        TrafficNode next = ChooseNextNode(currNode, prevNode);
-        prevNode = currNode;
-        currNode = next != null ? next : currNode;
-    }
+    #endregion
 
-    private TrafficNode ChooseNextNode(TrafficNode from, TrafficNode previous) {
-        List<Pathway> pathways = from.GetPathways;
-        if (pathways.Count == 0) return from;
-
-        List<TrafficNode> candidates = new();
-        foreach (Pathway pathway in pathways) {
-            TrafficNode candidate = pathway.GetNextNode();
-            if (candidate == previous && pathways.Count > 1) continue;
-            if (candidate.IsBossNode() && !usesBossNodes) continue;
-            candidates.Add(candidate);
-        }
-
-        if (candidates.Count == 0) return pathways.Count == 1 ? pathways[0].GetNextNode() : from.GetNextNode(previous);
-        if (candidates.Count == 1) return candidates[0];
-
-        if (hasTarget && target != null && graph != null) {
-            TrafficNode targetNode = FindNearestNode(target.transform.position);
-            if (targetNode != null) {
-                TrafficNode best = null;
-                float bestDist = Mathf.Infinity;
-                foreach (TrafficNode candidate in candidates) {
-                    float dist = graph.GetDistance(candidate, targetNode);
-                    if (dist < bestDist) { bestDist = dist; best = candidate; }
-                } if (best != null) return best;
-            }
-        }
-        
-        return candidates[Random.Range(0, candidates.Count)];
-    }
-
-    private TrafficNode FindBestNode(System.Func<TrafficNode, float?> scoreFn) {
-    TrafficNode[] allNodes = GameManager.obstacleManager.GetNodeSet(nodeSet);
-    if (allNodes == null || allNodes.Length == 0) return null;
-
-    TrafficNode best = null;
-    float bestScore = Mathf.Infinity;
-
-    foreach (TrafficNode node in allNodes) {
-        if (node == null) continue;
-        float? score = scoreFn(node);
-        if (score == null) continue;
-        if (score.Value < bestScore) {
-            bestScore = score.Value;
-            best = node;
-        }
-    }
-
-    return best;
-}
-
-    private TrafficNode FindNearestNode(Vector3 worldPos) => FindBestNode(node => Vector3.Distance(worldPos, node.transform.position));
-
+    #region Recovery Functions
     public void ReattachToNodeSystem() {
-        if (currNode != null && NodeViable(currNode)) return;
+        if (currNode != null && IsPathClear(currNode)) return;
 
-        TrafficNode bestNode = FindBestNode(node => {
-            if (node.IsBossNode() && !usesBossNodes) return null;
-            if (node == prevNode) return null;
+        Vector3 heading = rb.linearVelocity.sqrMagnitude > 0.25f ? rb.linearVelocity.normalized : transform.forward;
+        TrafficNode best = null;
+        float bestScore = Mathf.Infinity;
 
-            float dist = Vector3.Distance(rb.position, node.transform.position);
-            Vector3 dirToNode = (node.transform.position - rb.position).normalized;
+        foreach (TrafficNode node in GameManager.obstacleManager.GetNodeSet(nodeSet)) {
+            if (node == null || node == prevNode || !IsNodeUsable(node) || !IsPathClear(node)) continue;
 
-            if (Physics.Raycast(rb.position + Vector3.up, dirToNode, dist, blockageMask)) return null;
-
-            Vector3 headingRef = rb.linearVelocity.sqrMagnitude > 0.25f
-                ? rb.linearVelocity.normalized
-                : transform.forward;
-
-            float dot = Vector3.Dot(headingRef, dirToNode);
-            float directionalPenalty = dot >= 0f ? 1f : 2.5f;
-            return dist * directionalPenalty;
-        });
-
-        if (bestNode == null) bestNode = prevNode;
-
-        if (bestNode != null) {
-            prevNode = currNode != null ? currNode : bestNode;
-            currNode = bestNode;
+            Vector3 toNode = node.transform.position - rb.position;
+            float score = toNode.magnitude * (Vector3.Dot(heading, toNode) >= 0f ? 1f : 2.5f);
+            if (score < bestScore) { bestScore = score; best = node; }
         }
+
+        if (best == null) best = prevNode;
+        if (best == null) return;
+
+        prevNode = currNode != null ? currNode : best;
+        currNode = best;
     }
 
-    private bool NodeViable(TrafficNode node) {
-        Vector3 dirToNode = node.transform.position - rb.position;
-        float dist = dirToNode.magnitude;
-        if (dist < 0.01f) return true;
-
-        bool wallBlocked = Physics.Raycast(rb.position + Vector3.up, dirToNode.normalized, dist, blockageMask);
-        return !wallBlocked;
+    private bool IsPathClear(TrafficNode node) {
+        Vector3 toNode = node.transform.position - rb.position;
+        return toNode.magnitude < 0.01f
+            || !Physics.Raycast(rb.position + Vector3.up, toNode.normalized, toNode.magnitude, blockageMask);
     }
 
     public IEnumerator CarReset() {
         yield return GameManager.obstacleManager.ShrinkObject(gameObject);
-
-        prevNode = GameManager.obstacleManager.GetStartingNode(nodeSet);
-        currNode = prevNode.GetNextNode();
-        if (currNode == null) { currNode = prevNode; }
-        rb.position = prevNode.GetPos() + (Vector3.up * 2f);
-
-        Vector3 dir = (currNode.GetPos() - rb.position).normalized;
-        if (dir.sqrMagnitude > 0.001f) { transform.rotation = Quaternion.LookRotation(dir); }
-        
+        Spawn(GameManager.obstacleManager.GetStartingNode(nodeSet));
         transform.localScale = defaultScale;
     }
 
-    public void ChangeTarget(GameObject input) {
-        target = input;
-        hasTarget = true;
+    private void Spawn(TrafficNode start) {
+        prevNode = start;
+        currNode = start.GetNextNode();
+        if (currNode == null) currNode = start;
+        rb.position = start.GetPos() + (Vector3.up * 2f);
+
+        Vector3 dir = (currNode.GetPos() - rb.position).normalized;
+        if (dir.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(dir);
     }
+
+    #endregion
 }
