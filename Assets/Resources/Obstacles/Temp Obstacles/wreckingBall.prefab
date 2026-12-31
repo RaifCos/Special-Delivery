@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5767191935312955601}
   - component: {fileID: 4154928339211520630}
   - component: {fileID: 1444626852216491815}
+  - component: {fileID: 4769883161799463011}
   - component: {fileID: -1836075902696457587}
   m_Layer: 0
   m_Name: wreckingBall
@@ -74,7 +75,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43da780e7c7b2064ebed4879946514fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  waitTime: 20
   height: 36.5
+  golfball: {fileID: 0}
+--- !u!114 &4769883161799463011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850523091487171873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37bf987e5c8457447b422b2d87c84028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSounds
+  collisionSoundEffects:
+  - {fileID: 8300000, guid: 5faeb513c423c914687fc2b80c48f226, type: 3}
+  triggerSoundEffects: []
+  includeGround: 1
+  colliderPitchOffset: 0
+  triggerPitchOffset: 0
+  randomisePitch: 0
+  soundCooldown: 0.5
 --- !u!114 &-1836075902696457587
 MonoBehaviour:
   m_ObjectHideFlags: 0

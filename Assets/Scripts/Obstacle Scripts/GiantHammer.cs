@@ -10,6 +10,7 @@ public class GiantHammer : MonoBehaviour {
     private int stage;
     private Rigidbody rb;
     private Quaternion baseRotation;
+    private float targetHeight;
     private float swingAngle;
     private int swingsFinished = 0;
 
@@ -25,7 +26,9 @@ public class GiantHammer : MonoBehaviour {
         TrafficNode startNode = GameManager.obstacleManager.GetNearestNode(1, 0f);
         TrafficNode facingNode = startNode.GetNextNode(startNode);
 
-        Vector3 startPos = startNode.GetPos() + (Vector3.up * startHeight);
+        Vector3 pos = startNode.GetPos();
+        Vector3 startPos = pos + (Vector3.up * startHeight);
+        targetHeight = pos.y + 0.5f;
         rb.position = startPos;
         transform.position = startPos;
 
@@ -45,7 +48,7 @@ public class GiantHammer : MonoBehaviour {
 
         switch (stage) {
             case 0: { // Ascending
-                if (rb.position.y < 0.5f) {
+                if (rb.position.y < targetHeight) {
                     rb.MovePosition(rb.position + dt * riseSpeed * Vector3.up);
                 } else { stage++; }
                 break; }

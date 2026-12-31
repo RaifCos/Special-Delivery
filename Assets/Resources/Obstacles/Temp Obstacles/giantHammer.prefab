@@ -2470,6 +2470,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8952836644414131299}
   - component: {fileID: 538742933456050258}
+  - component: {fileID: 9138431565888498475}
   - component: {fileID: 8490043015159253133}
   m_Layer: 0
   m_Name: giantHammer
@@ -2512,6 +2513,26 @@ MonoBehaviour:
   swingSpeed: 200
   swingCount: 3
   ps: {fileID: 4281546033440393981}
+--- !u!114 &9138431565888498475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8593534102975912575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37bf987e5c8457447b422b2d87c84028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSounds
+  collisionSoundEffects:
+  - {fileID: 8300000, guid: 5faeb513c423c914687fc2b80c48f226, type: 3}
+  triggerSoundEffects: []
+  includeGround: 1
+  colliderPitchOffset: 0
+  triggerPitchOffset: 0
+  randomisePitch: 0
+  soundCooldown: 0.5
 --- !u!114 &8490043015159253133
 MonoBehaviour:
   m_ObjectHideFlags: 0
