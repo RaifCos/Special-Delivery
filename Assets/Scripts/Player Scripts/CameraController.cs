@@ -69,7 +69,7 @@ public class CameraController : MonoBehaviour {
     }
 
     private IEnumerator OpeningCamera() {
-        yield return new WaitForSeconds(openingTime);
+        yield return new WaitForSeconds(actualOpeningTime);
         openingFinsihed = true;
         GameManager.gameplayManager.StartGame();
     }
