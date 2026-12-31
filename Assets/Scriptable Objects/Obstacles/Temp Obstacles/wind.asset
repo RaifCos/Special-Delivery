@@ -17,4 +17,4 @@ MonoBehaviour:
   description: a powerful gust of wind that can blow you off track if you're not careful!
   headline: 
   prefab: {fileID: 2913005910025826407, guid: dead5482fb62b6948a1581ff92dbe070, type: 3}
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 1e876c3667372d547956e648a8528ae1, type: 3}

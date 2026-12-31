@@ -14,7 +14,7 @@ public class Wind : MonoBehaviour {
     void OnEnable() {
         transform.SetPositionAndRotation (
             GameManager.obstacleManager.GetNearestNode(1, -1f).transform.position,
-            Quaternion.Euler(0f, Random.Range(0f, 360f), 0f)
+            Quaternion.Euler(0f, Random.Range(0f, 360f), 30f)
         );
         windPS.Play();
     }
