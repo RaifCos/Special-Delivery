@@ -165,7 +165,7 @@ public class GameplayManager : MonoBehaviour {
             // Rotate Directional Arrow to point towards the current objective, relative to the player's position.
             Vector3 direction = GameManager.deliveryManager.GetCurrentPosition() - player.transform.position; 
             Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
-            arrowCamera.transform.parent.position = FindPlayer() + Vector3.up * 200f;
+            arrowCamera.position = FindPlayer() + Vector3.up * 200f;
             directionArrow.transform.rotation = Quaternion.Slerp(directionArrow.transform.rotation, targetRotation, Time.deltaTime * 5f);
         }
     }
