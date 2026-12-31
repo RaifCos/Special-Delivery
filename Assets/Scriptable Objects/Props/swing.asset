@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Prop_SO
   internalName: swing
   externalName: swing
-  description: 
+  description: 'what do you get when a bunch of jazz musicians go to the park? a swing set! this has nothing to do with the game, I just wanted to tell you a nice joke :) '
   propGroup: 0
   stackable: 0
   suspended: 1
