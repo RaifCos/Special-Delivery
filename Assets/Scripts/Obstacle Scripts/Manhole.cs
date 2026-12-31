@@ -23,12 +23,13 @@ public class Manhole : MonoBehaviour {
     [SerializeField] private GameObject manholeCover;
     private Rigidbody manholeRB; 
     private Transform manholeTransform;
-    private Vector3 defaultCoverPos = new(0f, 0.175f, 0f);
+    private Vector3 defaultCoverPos;
     
     void Awake() {
         waterPS = GetComponent<ParticleSystem>();
         waterAS = GetComponent<AudioSource>();
         waterCollider = GetComponent<BoxCollider>();
+        defaultCoverPos = manholeCover.transform.position;
         manholeRB = manholeCover.GetComponent<Rigidbody>();
         manholeTransform = manholeCover.transform;
     }
@@ -46,7 +47,7 @@ public class Manhole : MonoBehaviour {
         if (isRunning) {
             // Push every object currently caught in the stream.
             foreach (Rigidbody rb in objectsInStream) {
-                rb.AddForce(Vector3.up * streamForce, ForceMode.VelocityChange);
+                rb.AddForce(Vector3.up * streamForce, ForceMode.Impulse);
             }
         
             // Stop stream once particle system is finished.
@@ -70,7 +71,7 @@ public class Manhole : MonoBehaviour {
         } else {
             // Reset Manhole Cover Position.
             manholeTransform.localScale = Vector3.zero;
-            manholeTransform.SetLocalPositionAndRotation(defaultCoverPos, Quaternion.Euler(Vector3.zero));
+            manholeTransform.SetPositionAndRotation(defaultCoverPos, Quaternion.Euler(Vector3.zero));
 
             // Deactivate Stream.
             objectsInStream.Clear();

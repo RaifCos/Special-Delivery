@@ -52,7 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   minCooldown: 5
   maxCooldown: 10
-  streamForce: 0.5
+  streamForce: 1000
   manholeCover: {fileID: 6185589685403565105}
 --- !u!65 &8100974477981363700
 BoxCollider:
