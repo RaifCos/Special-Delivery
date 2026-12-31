@@ -8,7 +8,7 @@ public class DumpsterTraversal : MonoBehaviour
     [SerializeField] private float speed;
 
     private float totalSpeed;
-
+    private float topHeight;
     private bool grounded, beganShrinking;
     private Rigidbody rb;
     private Vector3[] routeNodes = new Vector3[2];
@@ -18,6 +18,7 @@ public class DumpsterTraversal : MonoBehaviour
     void OnEnable() {
         // Create route for the Dumpster and set starting position.
         routeNodes = GameManager.instance.GetComponent<ObstacleManager>().GetEdgePath();
+        topHeight = Mathf.Max(routeNodes[0].y, routeNodes[1].y) + 8f;
         transform.position = new Vector3(routeNodes[0].x, 150, routeNodes[0].z);
         transform.localScale = new Vector3(1f, 1f, 1f); 
         totalSpeed = speed;
@@ -29,7 +30,7 @@ public class DumpsterTraversal : MonoBehaviour
     void FixedUpdate() {
         if (!beganShrinking) { // Only move if the destination node has been reached...
             // ...and the Dumpster is on the ground.
-            grounded = transform.position.y <= 8f;
+            grounded = transform.position.y <= topHeight;
             Vector3 forward = rb.rotation * Vector3.forward;
             float forwardSpeed = Vector3.Dot(forward, rb.linearVelocity);
             if (grounded && forwardSpeed < totalSpeed) { 
