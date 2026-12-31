@@ -23,13 +23,12 @@ public class Manhole : MonoBehaviour {
     [SerializeField] private GameObject manholeCover;
     private Rigidbody manholeRB; 
     private Transform manholeTransform;
-    private Vector3 defaultCoverPos;
+    private Vector3 defaultCoverPos = Vector3.up * -0.85f;
     
     void Awake() {
         waterPS = GetComponent<ParticleSystem>();
         waterAS = GetComponent<AudioSource>();
         waterCollider = GetComponent<BoxCollider>();
-        defaultCoverPos = manholeCover.transform.position;
         manholeRB = manholeCover.GetComponent<Rigidbody>();
         manholeTransform = manholeCover.transform;
     }
@@ -71,7 +70,7 @@ public class Manhole : MonoBehaviour {
         } else {
             // Reset Manhole Cover Position.
             manholeTransform.localScale = Vector3.zero;
-            manholeTransform.SetPositionAndRotation(defaultCoverPos, Quaternion.Euler(Vector3.zero));
+            manholeTransform.SetLocalPositionAndRotation(defaultCoverPos, Quaternion.Euler(Vector3.zero));
 
             // Deactivate Stream.
             objectsInStream.Clear();
