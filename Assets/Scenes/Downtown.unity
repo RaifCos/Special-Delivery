@@ -24489,7 +24489,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1552735559755635475, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: stampNumber
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2858783166973853429, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: m_Name
@@ -26873,6 +26873,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1552735559755635475, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
+      propertyPath: stampNumber
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2858783166973853429, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: m_Name
       value: Stamp (3)
@@ -45099,7 +45103,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1552735559755635475, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: stampNumber
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2858783166973853429, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: m_Name

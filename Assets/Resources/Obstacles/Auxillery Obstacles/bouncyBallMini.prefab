@@ -158,6 +158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startHeight: 50
+  fallThreshold: 30
   fallSound: {fileID: 8300000, guid: 7d2b246306ae09a4688c02be20d5e4af, type: 3}
   playsFallingSound: 0
 --- !u!114 &137446249279873681
