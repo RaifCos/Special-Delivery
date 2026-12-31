@@ -128,11 +128,10 @@ public class CarMovement : MonoBehaviour {
     public void DecreaseCollisionTimer() {  if (collisionCooldownTimer > 0f) collisionCooldownTimer -= Time.fixedDeltaTime; }
 
     public void DecreaseStunTimer() {
-
-    if (stunTimer > 0f) {
-        stunTimer -= Time.fixedDeltaTime;
-        if (stunTimer <= 0f) cT.ReattachToNodeSystem();
+        if (stunTimer > 0f) {
+            stunTimer -= Time.fixedDeltaTime;
+            if (stunTimer <= 0f) cT.ReattachToNodeSystem();
+        }
     }
-}
 
 }

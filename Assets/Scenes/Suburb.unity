@@ -15363,7 +15363,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1552735559755635475, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: stampNumber
-      value: 2
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2858783166973853429, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: m_Name
@@ -30986,7 +30986,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1552735559755635475, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: stampNumber
-      value: 3
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2858783166973853429, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: m_Name
@@ -38135,9 +38135,9 @@ MonoBehaviour:
   - {fileID: 8346339417760598828, guid: 66e64923e1642f84ab34e088269a7425, type: 3}
   - {fileID: 5159265228132187067, guid: 674f092e19b2d614b8b3a100bf2e94db, type: 3}
   - {fileID: 9014987189097083226, guid: b0d6d3f0d1202e7448e125f3766f8090, type: 3}
-  - {fileID: 925338111641679283, guid: 3718ea104a4cc284997c8c628bac8308, type: 3}
   - {fileID: 8490043015159253133, guid: 84bcdac69620488479cf1187b0cafe77, type: 3}
   - {fileID: 7789599563666956563, guid: 85151245f05bc774cb364a7c5fb12f0a, type: 3}
+  - {fileID: 6927369362347209740, guid: dead5482fb62b6948a1581ff92dbe070, type: 3}
   - {fileID: -1836075902696457587, guid: db8bd4dfc4609314a8933f65adf98253, type: 3}
   spawningDistanceThreshold: 80
   explosionClip: {fileID: 8300000, guid: 1b8c94c1df3e60f458710ec2bd59bbba, type: 3}
@@ -56635,7 +56635,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1552735559755635475, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: stampNumber
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2858783166973853429, guid: da8bfc4f93b723145820c31e701d9270, type: 3}
       propertyPath: m_Name

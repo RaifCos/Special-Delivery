@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Prop_SO
   internalName: picketFence
   externalName: picket fence
-  description: 
+  description: 'to some, the white picket fence along each lawn represents the bland conformity of modern suburbia. to the developer, it was just easier to copy and paste the same fence over and over.  '
   propGroup: 6
   stackable: 1
   suspended: 0
