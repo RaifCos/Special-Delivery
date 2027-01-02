@@ -22,7 +22,7 @@ public class GameplayManager : MonoBehaviour {
 
     [Header ("Game Objects")] 
     [SerializeField] private GameObject directionArrow;
-    private Transform arrowCamera;
+    private GameObject arrowCamera;
     [SerializeField] private GameObject moneyText;
     [SerializeField] private GameObject player;
 
@@ -106,7 +106,7 @@ public class GameplayManager : MonoBehaviour {
         timerImage.enabled = difficulty != 0;
         timerText.enabled = difficulty != 0;
 
-        arrowCamera = directionArrow.transform.parent;
+        arrowCamera = directionArrow.transform.parent.gameObject;
 
         switch (difficulty) {
             case 0:
@@ -165,8 +165,8 @@ public class GameplayManager : MonoBehaviour {
             // Rotate Directional Arrow to point towards the current objective, relative to the player's position.
             Vector3 direction = GameManager.deliveryManager.GetCurrentPosition() - player.transform.position; 
             Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
-            arrowCamera.position = FindPlayer() + Vector3.up * 200f;
             directionArrow.transform.rotation = Quaternion.Slerp(directionArrow.transform.rotation, targetRotation, Time.deltaTime * 5f);
+            arrowCamera.transform.rotation = Quaternion.Euler(0f, player.transform.eulerAngles.y, 0f);
         }
     }
 
